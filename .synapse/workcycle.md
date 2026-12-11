@@ -879,6 +879,25 @@
    - Verificación de compilación en Next.js Turbopack.
    - Despliegue en producción vía GitHub y Vercel.
 
+## 2026-12-11 — Sesión 62: Integración en Tiempo Real con Andar IA (Eliminación de Datos Hardcodeados)
+
+### Qué se hizo:
+1. **Endpoint Público Seguro en `andar_ia` (`https://andar-fc.nexteweb.com/api/public/live-feed`)**:
+   - Se creó `src/app/api/public/live-feed/route.ts` en el proyecto `andar_ia` y se agregó a `PUBLIC_PATHS` en `src/middleware.ts`.
+   - Expone únicamente datos deportivos públicos (resultados recientes, fixture/pendientes, goleadores global/AFA/LFI/Andar FC, cuadro de campeones AFA Somos Todos, las 12 zonas LFI, campañas de los 3 equipos de Andar FC, tablas de los 17 torneos y totales agregados sin PII), respaldado por `getMyGolResultsWithAutoRefresh()` (TTL 15 min + crontab en `natoh`).
+   - Desplegado en VPS `natoh` (`PM2 andar-fc`), verificando HTTP 200 en `/api/public/live-feed` y manteniendo HTTP 401 en rutas privadas (`/api/overview`).
+2. **Capa de Datos en Tiempo Real en `futbolinclusivo-org`**:
+   - `src/lib/andar-live.js`: cliente server/shared con timeout seguro y utilidades de formato (`es-AR`).
+   - `src/app/api/live-data/route.js`: proxy `force-dynamic` con `s-maxage=30, stale-while-revalidate=60`.
+   - `src/hooks/useAndarLiveData.js`: hook cliente con SSR instantáneo + polling silencioso cada 60s y refresco manual.
+3. **Eliminación de Datos Hardcodeados en Todo el Sitio**:
+   - **Home (`src/app/page.js` + `HomeClient.js`)**: ISR `revalidate = 60`; reemplazados los 3 partidos ficticios (`Andar A 2-0 CEF 123`, etc.), el fixture falso (`Sáb 15/05`) y los goleadores ficticios (`Juan Pérez 12`, `S. Gómez 10`, `R. Díaz 9`) por datos reales y filtrables en vivo de Andar IA; actualizada tarjeta de Temporada En Vivo y métricas dinámicas en las pelotas.
+   - **Torneos (`/torneos`)**: preservadas las 2 pelotas interactivas con métricas vivas y añadido Centro de Competición En Vivo con KPIs, Cuadro de Campeones AFA, tablas de los 17 torneos, partidos, goleadores y Campaña Andar FC.
+   - **Liga BA (`/programas/liga-ba`)**: reemplazadas las 6 zonas viejas hardcodeadas por las 12 zonas LFI 2026 en tiempo real con líderes, subcampeones, puntos, goleador y link directo a MyGol.
+   - **Ligas (`/programas/ligas`), Programas (`/programas`), Impacto (`/institucional/impacto`) e `ImpactMetrics.js`**: métricas en vivo sincronizadas desde Andar IA + cálculo dinámico de años desde 1998.
+4. **Decisiones tomadas**:
+   - `D-57`: Integración en tiempo real con Andar IA (`/api/public/live-feed` → ISR 60s + polling cliente `/api/live-data`, cero PII).
+
 
 
 

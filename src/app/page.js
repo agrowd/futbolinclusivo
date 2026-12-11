@@ -2,6 +2,9 @@ import dbConnect from "@/lib/mongodb";
 import News from "@/lib/schemas/News";
 import Album from "@/lib/schemas/Album";
 import HomeClient from "@/components/ui/HomeClient";
+import { getAndarLiveData } from "@/lib/andar-live";
+
+export const revalidate = 60;
 
 export const metadata = {
   title: "Fútbol Inclusivo | Asociación Civil Andar - El Fútbol es para Todxs",
@@ -10,7 +13,10 @@ export const metadata = {
 };
 
 export default async function HomePage() {
-  await dbConnect();
+  const [initialLiveData] = await Promise.all([
+    getAndarLiveData({ revalidate: 60 }),
+    dbConnect(),
+  ]);
 
   // 1. Fetch the most recent published news
   let dynamicNews = [];
@@ -19,8 +25,8 @@ export default async function HomePage() {
       .sort({ publishedAt: -1, createdAt: -1 })
       .limit(6)
       .lean();
-    
-    dynamicNews = rawNews.map(news => ({
+
+    dynamicNews = rawNews.map((news) => ({
       _id: news._id.toString(),
       type: "news",
       title: news.title,
@@ -45,7 +51,7 @@ export default async function HomePage() {
       .limit(6)
       .lean();
 
-    dynamicAlbums = rawAlbums.map(album => ({
+    dynamicAlbums = rawAlbums.map((album) => ({
       _id: album._id.toString(),
       type: "album",
       title: album.title,
@@ -57,11 +63,19 @@ export default async function HomePage() {
         album.coverImageAlt ||
         `Foto de portada del álbum ${album.title} - Fútbol Inclusivo - Asociación Civil Andar y Andar FC`,
       image: album.coverImage || album.photos?.[0]?.url || "/andarfc-logo.png",
-      date: album.eventDate ? (album.eventDate.toISOString ? album.eventDate.toISOString() : String(album.eventDate)) : album.createdAt?.toISOString(),
-      eventDate: album.eventDate ? (album.eventDate.toISOString ? album.eventDate.toISOString() : String(album.eventDate)) : null,
+      date: album.eventDate
+        ? album.eventDate.toISOString
+          ? album.eventDate.toISOString()
+          : String(album.eventDate)
+        : album.createdAt?.toISOString(),
+      eventDate: album.eventDate
+        ? album.eventDate.toISOString
+          ? album.eventDate.toISOString()
+          : String(album.eventDate)
+        : null,
       createdAt: album.createdAt?.toISOString(),
       updatedAt: album.updatedAt?.toISOString(),
-      photos: (album.photos || []).slice(0, 4).map(p => ({
+      photos: (album.photos || []).slice(0, 4).map((p) => ({
         url: p.url,
         publicId: p.publicId,
         caption: p.caption,
@@ -82,6 +96,7 @@ export default async function HomePage() {
     <HomeClient
       dynamicNews={combinedFeed}
       dynamicAlbums={dynamicAlbums.slice(0, 4)}
+      initialLiveData={initialLiveData}
     />
   );
 }

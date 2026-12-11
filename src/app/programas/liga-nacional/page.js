@@ -4,7 +4,7 @@ import Image from "next/image";
 import FadeIn from "@/components/ui/FadeIn";
 
 export const metadata = {
-  title: "Liga Nacional - Premium Experience",
+  title: "Liga Nacional",
   description: "Una red federal que expande el modelo deportivo a todo el país.",
 };
 

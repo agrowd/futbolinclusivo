@@ -33,9 +33,10 @@ src/
 ```
 
 ## Módulos Funcionales
-1. **Inscripción a Torneos** — Formulario multi-step (3 pasos) con ARIA
-2. **Alquiler de Canchas** — Calendario interactivo con prevención de overbooking
-3. **Páginas informativas** — Nosotros, Contacto, Novedades (Rediseño Premium Hybrid)
-4. **Navegación Híbrida** — Top ClubStrip + Aside Sidebar táctico
+1. **Inscripción a Torneos** — Formulario multi-step (3 pasos) con ARIA + derivación WhatsApp oficial
+2. **Alquiler de Canchas** — Calendario interactivo con prevención de overbooking (`canchas.futbolinclusivo.org.ar`)
+3. **Páginas informativas** — Nosotros, Contacto, Novedades, Galerías (Rediseño Premium Hybrid)
+4. **Navegación Híbrida** — Top ClubStrip (Andar FC • AFA • SAT) + Header/Footer accesibles
+5. **Integración en Tiempo Real con Andar IA** — `src/lib/andar-live.js`, `/api/live-data` y `useAndarLiveData` conectados a `https://andar-fc.nexteweb.com/api/public/live-feed` (ISR 60s + refresco cliente cada 60s) para Home, `/torneos`, `/programas/liga-ba`, `/programas/ligas`, `/programas` e `/institucional/impacto`.
 
-## Estado: MVP funcional
+## Estado: Producción (Vercel + Andar IA Live)

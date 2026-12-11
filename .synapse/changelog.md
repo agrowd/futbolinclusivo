@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.11.0 — 2026-12-11
+- feat: Integración en tiempo real con la plataforma **Andar IA** (`https://andar-fc.nexteweb.com/api/public/live-feed`) vía `src/lib/andar-live.js`, proxy `/api/live-data` y hook cliente `useAndarLiveData` (ISR 60s + auto-actualización en vivo cada 60s).
+- feat: Reemplazada toda la información deportiva hardcodeada en la **Home (`HomeClient.js`)**: Partidos Recientes reales (con filtros Todos/AFA/LFI/Andar FC y penales), Fixture/Pendientes reales, Ranking real de Goleadores (General/AFA/Andar FC), tarjeta de Temporada En Vivo y métricas dinámicas en las pelotas de Liga Inclusiva y Super Liga AFA.
+- feat: Actualizada `/torneos` (`TorneosClient.jsx`) con Centro de Competición En Vivo: KPIs en tiempo real, Cuadro de Campeones AFA Somos Todos, tablas completas de los 17 torneos, partidos recientes/pendientes, ranking de goleadores y seguimiento de la Campaña de los 3 equipos de Andar FC.
+- feat: Reemplazadas las zonas hardcodeadas de `/programas/liga-ba` por las 12 zonas reales LFI sincronizadas en vivo; actualizadas las estadísticas en vivo en `/programas/ligas`, `/programas`, `/institucional/impacto` e `ImpactMetrics.js`.
+- fix: Corregidos títulos residuales `"Premium Experience"` en `/programas/liga-ba` y `/programas/liga-nacional`, enlace roto `"LISTADO DE BUENA FE"` y años dinámicos desde 1998.
+
 ## v1.10.21 — 2026-11-18
 - feat: Marquesina superior (`ClubStrip.jsx`) simplificada para incluir exclusivamente las 3 entidades centrales: Andar FC, AFA y SAT con loop continuo infinito.
 

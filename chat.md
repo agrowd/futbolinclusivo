@@ -1006,6 +1006,29 @@ El usuario adjuntó una captura de la marquesina superior (`ClubStrip.jsx`) y so
    - `npm run build` exitoso (69/69 rutas).
    - Push a GitHub con autor `agrowd` y despliegue automático en Vercel.
 
+---
+
+## ⚽ Sesión 62: Conexión en Tiempo Real del Sitio Web con la App de IA de Andar FC (2026-12-11)
+
+### 📌 Contexto
+El usuario solicitó:
+- "poner la informacion que esta hardcodeada en el sitio web en tiempo real con los datos de la app de ia de andarfc"
+
+### 🛠️ Acciones Realizadas
+1. **API Pública Segura en Andar IA (`https://andar-fc.nexteweb.com/api/public/live-feed`)**:
+   - Se implementó un endpoint público de solo lectura en `andar_ia` (`src/app/api/public/live-feed/route.ts`, incluido en `PUBLIC_PATHS` de `middleware.ts`) con CORS, cero PII y auto-refresco MyGol (`getMyGolResultsWithAutoRefresh`).
+   - Se desplegó en el servidor VPS `natoh` (`PM2 andar-fc`) verificando respuesta HTTP `200` en vivo (`17` torneos, `102` equipos, `343` partidos, `1.238` goles, `396` goleadores, `805` deportistas reales sincronizados) y manteniendo `401` en las APIs privadas.
+2. **Arquitectura de Tiempo Real en `futbolinclusivo-org`**:
+   - [andar-live.js](file:///c:/Users/Try%20Hard/Desktop/Nexte/futbolinclusivo-org/src/lib/andar-live.js): helper SSR con timeout seguro y formateadores `es-AR`.
+   - [route.js](file:///c:/Users/Try%20Hard/Desktop/Nexte/futbolinclusivo-org/src/app/api/live-data/route.js): proxy `force-dynamic` en `/api/live-data`.
+   - [useAndarLiveData.js](file:///c:/Users/Try%20Hard/Desktop/Nexte/futbolinclusivo-org/src/hooks/useAndarLiveData.js): hook cliente que parte del SSR y actualiza automáticamente cada 60s (y al volver a la pestaña o con botón manual).
+3. **Reemplazo Total de Datos Hardcodeados**:
+   - **Home (`/`):** Partidos recientes reales (con filtros `Todos / AFA / LFI / Andar`), Fixture/Pendientes reales, Goleadores reales (`General / AFA / Andar FC`), tarjeta de Temporada En Vivo con totales reales y contadores en las 2 pelotas principales.
+   - **Torneos (`/torneos`):** Mantiene las 2 pelotas interactivas con datos en vivo e incorpora el Centro de Competición En Vivo (KPIs, Cuadro de Campeones AFA Somos Todos, tablas completas de los 17 torneos, partidos finalizados/pendientes, ranking de goleadores y Campaña de los 3 equipos de Andar FC).
+   - **Liga BA (`/programas/liga-ba`):** Reemplaza las 6 zonas viejas hardcodeadas por las 12 zonas reales de LFI 2026 con líder/campeón, subcampeón, puntos, goleador y enlace a MyGol.
+   - **Ligas (`/programas/ligas`), Programas (`/programas`), Impacto (`/institucional/impacto`) e `ImpactMetrics.js`:** Estadísticas en tiempo real conectadas a Andar IA y cálculo dinámico de años de trayectoria desde 1998.
+
+
 
 
 
